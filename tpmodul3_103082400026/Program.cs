@@ -1,4 +1,5 @@
 ﻿using System;
+using static tpmodul3_103082400026.KodePos;
 
 namespace tpmodul3_103082400026
 {
@@ -18,6 +19,47 @@ namespace tpmodul3_103082400026
             };
             return kodePos[(int)kel];
         }
+        public enum DoorState { Terkunci, Terbuka }
+        public enum DoorTrigger { KunciPintu, BukaPintu }
+
+        public class DoorMachine
+        {
+            public DoorState currentState = DoorState.Terkunci;
+
+            public void UbahState(DoorTrigger trigger)
+            {
+                DoorState nextState = currentState;
+
+                if (currentState == DoorState.Terkunci && trigger == DoorTrigger.BukaPintu)
+                {
+                    nextState = DoorState.Terbuka;
+                }
+                else if (currentState == DoorState.Terbuka && trigger == DoorTrigger.KunciPintu)
+                {
+                    nextState = DoorState.Terkunci;
+                }
+                else if (currentState == DoorState.Terkunci && trigger == DoorTrigger.KunciPintu)
+                {
+                    nextState = DoorState.Terkunci;
+                }
+                else if (currentState == DoorState.Terbuka && trigger == DoorTrigger.BukaPintu)
+                {
+                    nextState = DoorState.Terbuka;
+                }
+
+                currentState = nextState;
+
+                if (currentState == DoorState.Terkunci)
+                {
+                    Console.WriteLine("Pintu terkunci");
+                }
+                else if (currentState == DoorState.Terbuka)
+                {
+                    Console.WriteLine("Pintu tidak terkunci");
+                }
+            }
+        }
+
     }
 
     class Program
@@ -33,6 +75,18 @@ namespace tpmodul3_103082400026
 
             Console.WriteLine("\nTekan Enter untuk melanjutkan...");
             Console.ReadLine();
+
+            // Pemanggilan State-Based Construction 
+            Console.WriteLine("\n=== Implementasi State-Based Construction ===");
+            DoorMachine pintu = new DoorMachine();
+
+            Console.WriteLine("State Awal: " + pintu.currentState);
+
+            // Simulasi perubahan state
+            pintu.UbahState(DoorTrigger.BukaPintu);  // Terkunci jadi Terbuka
+            pintu.UbahState(DoorTrigger.BukaPintu);  // Terbuka jadi Terbuka
+            pintu.UbahState(DoorTrigger.KunciPintu); // Terbuka jadi Terkunci
+            pintu.UbahState(DoorTrigger.KunciPintu); // Terkunci jadi Terkunci
         }
     }
 }
